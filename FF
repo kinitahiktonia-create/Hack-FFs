@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FF Sensi & Resolução PRO</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Impact', 'Arial Black', sans-serif;
+        }
+
+        body {
+            background-color: #0d0d13;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: 20px auto;
+            background: linear-gradient(145deg, #161622, #1a1a2e);
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid #ff4a4a;
+            box-shadow: 0 0 20px rgba(255, 74, 74, 0.3);
+        }
+
+        h1 {
+            color: #ff4a4a;
+            text-transform: uppercase;
+            font-size: 2rem;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px #000;
+        }
+
+        .subtitle {
+            font-family: 'Arial', sans-serif;
+            color: #a0a0b0;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ffb703;
+            font-size: 14px;
+            font-family: 'Arial', sans-serif;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            background-color: #0f0f1a;
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 6px;
+            font-size: 16px;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .btn {
+            background: linear-gradient(90deg, #ff4a4a, #ff2a2a);
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(255, 74, 74, 0.4);
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: #e03434;
+        }
+
+        /* Loading */
+        .loading {
+            display: none;
+            margin: 20px 0;
+            font-family: 'Arial', sans-serif;
+            color: #ffb703;
+        }
+
+        /* Resultado Fake */
+        .result-box {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #0f172a;
+            border: 2px dashed #00ff66;
+            border-radius: 8px;
+            display: none;
+            text-align: left;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .result-box h3 {
+            color: #00ff66;
+            text-align: center;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            font-family: 'Impact', sans-serif;
+            font-size: 1.5rem;
+        }
+
+        .result-box p {
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .result-box span {
+            color: #00ff66;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>FF RESI & SENSI</h1>
+        <p class="subtitle">Gerador de Resolução Esticada e Sensibilidade Anti-Lag</p>
+
+        <div id="gerador-form">
+            <div class="form-group">
+                <label>Marca do Celular / Emulador:</label>
+                <select id="device">
+                    <option value="X">Xiaomi / Poco</option>
+                    <option value="S">Samsung Galaxy</option>
+                    <option value="M">Motorola</option>
+                    <option value="I">iPhone / iPad</option>
+                    <option value="E">Emulador (Bluestacks/MSI)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Estilo de Jogo:</label>
+                <select id="style">
+                    <option value="1">Só Capa (Apenas Vermelho)</option>
+                    <option value="2">Invasão / Rushado</option>
+                    <option value="3">Campeonato / Avançado</option>
+                </select>
+            </div>
+
+            <button class="btn" onclick="gerarResolucao()">Gerar Configuração</button>
+        </div>
+
+        <div class="loading" id="loader">
+            <p>Injetando códigos na GPU do Free Fire...</p>
+            <p style="font-size: 12px; color: #666; margin-top: 5px;">Ajustando DPI...</p>
+        </div>
+
+        <div class="result-box" id="resultado">
+            <h3>🔥 CONFIGURAÇÃO GERADA!</h3>
+            <p>📱 <strong>Resolução Esticada:</strong> <span>1440 x 1080 (4:3)</span></p>
+            <p>🎯 <strong>DPI Recomendada:</strong> <span>720 DPI</span></p>
+            <p>🔴 <strong>Geral:</strong> <span>98</span> | <strong>Ponto Vermelho:</strong> <span>100</span></p>
+            <p>🔍 <strong>Mira 2x:</strong> <span>95</span> | <strong>Mira 4x:</strong> <span>92</span></p>
+            <p>🚀 <strong>Velocidade do Ponteiro:</strong> <span>Máxima</span></p>
+            <p style="text-align: center; color: #aaa; font-size: 12px; margin-top: 15px;">*Reinicie o FF para aplicar o "Regedit".</p>
+        </div>
+    </div>
+
+    <script>
+        function gerarResolucao() {
+            // Esconde o botão e mostra o loading fake
+            document.getElementById("gerador-form").style.display = "none";
+            document.getElementById("loader").style.display = "block";
+
+            // Simula um carregamento de 2.5 segundos antes de mostrar o resultado fake
+            setTimeout(function() {
+                document.getElementById("loader").style.display = "none";
+                document.getElementById("resultado").style.display = "block";
+            }, 2500);
+        }
+    </script>
+
+</body>
+</html>
